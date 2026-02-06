@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insurance Cost Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 380px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        h3 {
+            color: green;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="card">
+    <h2>Insurance Cost Predictor</h2>
+
+    <form method="POST">
+        <input type="number" name="age" placeholder="Age" required>
+
+        <select name="sex" required>
+            <option value="">Select Sex</option>
+            <option value="0">Female</option>
+            <option value="1">Male</option>
+        </select>
+
+        <input type="number" step="any" name="bmi" placeholder="BMI" required>
+
+        <input type="number" name="children" placeholder="Number of Children" required>
+
+        <select name="smoker" required>
+            <option value="">Smoker?</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction is not none %}
+        <h3>Predicted Insurance Cost: ₹ {{ prediction | round(2) }}</h3>
+    {% endif %}
+</div>
+</body>
+</html>
